@@ -1,0 +1,20 @@
+name: Rotate NPM Token
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # Run daily at midnight
+  workflow_dispatch:
+
+jobs:
+  rotate-npm-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+
+      - name: Rotate NPM Token
+        run: |
+          npm login
