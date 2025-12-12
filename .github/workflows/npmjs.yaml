@@ -20,4 +20,4 @@ jobs:
 
       - name: Rotate NPM Token
         run: |
-          npm login
+          npm token create
